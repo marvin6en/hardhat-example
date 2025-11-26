@@ -14,8 +14,8 @@ contract EmptyUpgradeable is UUPSUpgradeable, Initializable {
     bytes32 private constant _ADMIN_STORAGE_LOCATION =
     0x509783e1a58a9e90733726afb25902abc2d9ea28bcce5532c5734dc1dbfbf700;
 
-    modifier onlyAdmin() {
-        _onlyAdmin();
+    modifier onlyProxyAdmin() {
+        _onlyProxyAdmin();
         _;
     }
 
@@ -25,19 +25,19 @@ contract EmptyUpgradeable is UUPSUpgradeable, Initializable {
         _disableInitializers();
     }
 
-    function initialize() public initializer onlyAdmin {
+    function initialize() public initializer onlyProxyAdmin {
     }
 
-    function _authorizeUpgrade(address newImplementation) internal override onlyAdmin {}
+    function _authorizeUpgrade(address newImplementation) internal override onlyProxyAdmin {}
 
     function getAdmin() public view returns (address) {
         return StorageSlot.getAddressSlot(_ADMIN_STORAGE_LOCATION).value;
     }
 
-    function _onlyAdmin() internal view {
+    function _onlyProxyAdmin() internal view {
         require(
             getAdmin() == msg.sender || IEmptyUpgradeable(ERC1967Utils.getImplementation()).getAdmin() == msg.sender,
-            "EmptyUpgradeable: not admin"
+            "EmptyUpgradeable: not proxy admin"
         );
     }
 }
