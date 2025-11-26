@@ -1,0 +1,27 @@
+{
+  "name": "hardhat-example",
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.5",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.1",
+    "@openzeppelin/contracts": "^5.5.0",
+    "@openzeppelin/contracts-upgradeable": "^5.5.0",
+    "@rocketh/deploy": "^0.15.2",
+    "@rocketh/diamond": "^0.15.4",
+    "@rocketh/doc": "^0.15.13",
+    "@rocketh/export": "^0.15.13",
+    "@rocketh/proxy": "^0.15.10",
+    "@rocketh/read-execute": "^0.15.2",
+    "@rocketh/signer": "^0.15.1",
+    "@rocketh/verifier": "^0.15.16",
+    "@rocketh/viem": "^0.15.1",
+    "@types/node": "^22.19.1",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.0.15",
+    "hardhat-deploy": "2.0.0-next.53",
+    "rocketh": "^0.15.13",
+    "typescript": "~5.8.3",
+    "viem": "^2.40.2"
+  }
+}
